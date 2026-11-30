@@ -1,6 +1,19 @@
 import { Stack } from "expo-router";
-export default function RootLayout(){
-  return(
-    <Stack screenOptions={{headerShown:false}}/>
-  )
+
+export default function RootLayout() {
+  return (
+    <Stack>
+
+      <Stack.Screen
+        name="(tabs)"
+        options={{ headerShown: false }}
+      />
+
+      <Stack.Screen
+        name="category/[id]"
+        options={{ title: "Category" }}
+      />
+
+    </Stack>
+  );
 }

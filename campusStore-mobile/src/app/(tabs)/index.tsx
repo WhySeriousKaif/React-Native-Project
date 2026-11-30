@@ -4,22 +4,19 @@ import {
   TextInput,
   ScrollView,
   StyleSheet,
-} from "react-native";
-import { useState } from "react";
-
-import {
-  Alert,
   Pressable,
   Keyboard,
 } from "react-native";
-
-import { categories } from "../data/categories";
-import CategoryCard from "../components/CategoryCard";
-
+import { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
+
+import { categories } from "../../data/categories";
+import CategoryCard from "../../components/CategoryCard";
 
 export default function HomeScreen() {
   const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
 
   return (
     <SafeAreaView style={styles.container}>
@@ -95,20 +92,23 @@ export default function HomeScreen() {
           everyday essentials for your campus life.
         </Text>
 
-        {/* Category Grid */}
         <View style={styles.grid}>
+
           {categories.map((category) => (
             <CategoryCard
               key={category.id}
               category={category}
               onPress={() =>
-                Alert.alert(
-                  category.name,
-                  `You selected ${category.name}`
-                )
+                router.push({
+                  pathname: "/category/[id]",
+                  params: {
+                    id: category.id,
+                  },
+                })
               }
             />
           ))}
+
         </View>
 
       </ScrollView>
@@ -160,7 +160,32 @@ const styles = StyleSheet.create({
     padding: 16,
   },
 
+  searchRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#e2e8f0",
+    borderRadius: 10,
+    paddingHorizontal: 12,
+  },
 
+  searchInput: {
+    flex: 1,
+    paddingVertical: 14,
+    fontSize: 15,
+    color: "#17364d",
+  },
+
+  clearButton: {
+    color: "#0f766e",
+    fontWeight: "600",
+    padding: 8,
+  },
+
+  searchPreview: {
+    marginTop: 10,
+    color: "#0f766e",
+    fontSize: 14,
+  },
 
   scroll: {
     flex: 1,
@@ -182,44 +207,11 @@ const styles = StyleSheet.create({
     color: "#64748b",
     lineHeight: 23,
   },
-  searchRow: {
-  flexDirection: "row",
-  alignItems: "center",
-  backgroundColor: "#e2e8f0",
-  borderRadius: 10,
-  paddingHorizontal: 12,
-},
-
-searchInput: {
-  flex: 1,
-  paddingVertical: 14,
-  fontSize: 15,
-  color: "#17364d",
-},
-
-clearButton: {
-  color: "#0f766e",
-  fontWeight: "600",
-  padding: 8,
-},
-
-searchPreview: {
-  marginTop: 10,
-  color: "#0f766e",
-  fontSize: 14,
-},
 
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
     marginTop: 16,
-  },
-
-  noResults: {
-    textAlign: "center",
-    color: "#64748b",
-    fontSize: 15,
-    marginTop: 30,
   },
 });

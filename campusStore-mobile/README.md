@@ -21,6 +21,15 @@ campus essentials.
 - 2-column grid layout using `flexWrap`.
 - Product-agnostic callback with `Alert.alert`.
 
+## Assignment 3
+
+- Stack Navigation configured in root `_layout.tsx`.
+- Tab Navigation (`Home` and `Explore`) configured in `(tabs)/_layout.tsx`.
+- Dynamic route `/category/[id]` using `useLocalSearchParams`.
+- Programmatic navigation using `useRouter().push()`.
+- Category lookup using `find()` with fallback handling ("Category not found").
+- Dynamic header title synced to selected category.
+
 ## Run locally
 
 ```bash
@@ -30,4 +39,4 @@ npx expo start
 
 ## Screenshots
 
-Add Assignment 1 and Assignment 2 screenshots here.
+Add Assignment 1, 2, and 3 screenshots here.
