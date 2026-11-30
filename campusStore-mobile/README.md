@@ -1,52 +1,111 @@
-# CampusStore
+# CampusStore Mobile
 
-A React Native mobile application for browsing
-campus essentials.
+CampusStore is a React Native mobile application for browsing campus essentials such as stationery, study gear, snacks, bottles and room essentials.
 
-## Assignment 1
+The project was developed progressively through five assignments in a single repository.
 
-- Created Expo application using TypeScript.
-- Implemented CampusStore static homepage.
-- Added header, tagline and campus location.
-- Added search TextInput.
-- Used SafeAreaView, ScrollView and Flexbox.
-- Organized styling using StyleSheet.
+## Technology Stack
 
-## Assignment 2
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- StyleSheet
+- Local mock data
 
-- Controlled search TextInput using `useState`.
-- Conditional rendering for Clear button and search preview.
-- Typed Category model using TypeScript.
-- Reusable `CategoryCard` component with callback props.
-- 2-column grid layout using `flexWrap`.
-- Product-agnostic callback with `Alert.alert`.
-
-## Assignment 3
-
-- Stack Navigation configured in root `_layout.tsx`.
-- Tab Navigation (`Home` and `Explore`) configured in `(tabs)/_layout.tsx`.
-- Dynamic route `/category/[id]` using `useLocalSearchParams`.
-- Programmatic navigation using `useRouter().push()`.
-- Category lookup using `find()` with fallback handling ("Category not found").
-- Dynamic header title synced to selected category.
-
-## Assignment 4
-
-- Typed `Product` model with `categoryId` relationship.
-- Mock catalog with 10 products (2 per category across 5 categories).
-- Category-based product filtering via `products.filter()`.
-- Reusable `ProductCard` component with image, name, quantity, price, and ADD button.
-- Limit long product names using `numberOfLines={2}`.
-- Interactive ADD button triggering a product-specific alert callback (`Alert.alert`).
-- Product catalog rendered using `ScrollView` and `.map()`.
-
-## Run locally
+## Getting Started
 
 ```bash
 npm install
 npx expo start
 ```
 
+Open the application using Expo Go or a supported mobile simulator.
+
+## Assignment Milestones
+
+| Assignment | Features | Git Tag |
+| ---------- | -------- | ------- |
+| A1 | Static homepage, header, search input and scrolling | `assignment-1` |
+| A2 | Controlled search, conditional rendering and category cards | `assignment-2` |
+| A3 | Stack, tabs and dynamic category navigation | `assignment-3` |
+| A4 | Typed product data, filtering and reusable product cards | `assignment-4` |
+| A5 | FlatList, product counts, empty states and invalid category handling | `assignment-5` |
+
+## Navigation Flow
+
+```
+Root Stack
+├── Tab Navigator
+│   ├── Home
+│   └── Explore
+└── Category Details
+    └── Dynamic route: /category/[id]
+```
+
+The Home screen passes the selected category ID using `router.push()`. The category screen receives the ID using `useLocalSearchParams()`, finds the corresponding category and filters its products.
+
+## Folder Structure
+
+```
+src/
+├── app/
+│   ├── _layout.tsx
+│   ├── (tabs)/
+│   │   ├── _layout.tsx
+│   │   ├── index.tsx
+│   │   └── explore.tsx
+│   └── category/
+│       └── [id].tsx
+├── components/
+│   ├── CategoryCard.tsx
+│   └── ProductCard.tsx
+└── data/
+    ├── categories.ts
+    └── products.ts
+```
+
+## TypeScript Models
+
+```typescript
+type Category = {
+  id: string;
+  name: string;
+  image: ImageSourcePropType | string;
+};
+
+type Product = {
+  id: string;
+  categoryId: string;
+  name: string;
+  price: number;
+  quantity: string;
+  image: ImageSourcePropType | string;
+};
+```
+
+Each product references its category using `categoryId`.
+
+## Test Scenarios
+
+- Application opens successfully.
+- Search input updates the search preview.
+- Clear button resets the search input.
+- Whitespace-only input does not display a preview.
+- Category cards navigate to the correct dynamic screen.
+- Products are filtered using the selected category ID.
+- ADD displays a product-specific placeholder alert.
+- Valid empty categories display an empty catalog message.
+- Invalid category IDs display a category-not-found message.
+- Back navigation and Home/Explore tabs work.
+- Product catalog displays two columns using FlatList virtualization.
+
 ## Screenshots
 
-Add Assignment 1, 2, 3, and 4 screenshots here.
+Add the actual screenshots captured for each assignment here.
+
+## Project Scope
+
+This application is a browsing interface. Authentication, backend APIs, persistent storage, payment processing and actual cart management are outside the assignment scope.
+
+The ADD button displays a placeholder alert only.
