@@ -30,6 +30,16 @@ campus essentials.
 - Category lookup using `find()` with fallback handling ("Category not found").
 - Dynamic header title synced to selected category.
 
+## Assignment 4
+
+- Typed `Product` model with `categoryId` relationship.
+- Mock catalog with 10 products (2 per category across 5 categories).
+- Category-based product filtering via `products.filter()`.
+- Reusable `ProductCard` component with image, name, quantity, price, and ADD button.
+- Limit long product names using `numberOfLines={2}`.
+- Interactive ADD button triggering a product-specific alert callback (`Alert.alert`).
+- Product catalog rendered using `ScrollView` and `.map()`.
+
 ## Run locally
 
 ```bash
@@ -39,4 +49,4 @@ npx expo start
 
 ## Screenshots
 
-Add Assignment 1, 2, and 3 screenshots here.
+Add Assignment 1, 2, 3, and 4 screenshots here.
