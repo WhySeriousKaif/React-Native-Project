@@ -3,19 +3,19 @@ import { ImageSourcePropType } from "react-native";
 export type Category = {
   id: string;
   name: string;
-  image: ImageSourcePropType;
+  image: ImageSourcePropType | string;
 };
 
 export const categories: Category[] = [
   {
     id: "1",
     name: "Stationery",
-    image: require("../../assets/images/different-stationery-items-blue-plastic-glass-composition-red-circle-white-background-realistic-vector-illustration_1284-19882.png"),
+    image: require("../../assets/images/stationery.png"),
   },
   {
     id: "2",
     name: "Study Gear",
-    image: require("../../assets/images/images (1).jpeg"), // or require("../../assets/images/study-gear.jpeg")
+    image: require("../../assets/images/study-gear.png"),
   },
   {
     id: "3",
